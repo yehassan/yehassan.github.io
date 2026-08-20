@@ -10,45 +10,64 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="hero-gradient min-h-screen flex items-center justify-center relative overflow-hidden" id="hero">
-      <div className="absolute inset-0 bg-black/20"></div>
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="fade-in">
-          <img 
-            src={heroImage} 
-            alt="Yahia Hassan Professional Photo" 
-            className="w-32 h-32 rounded-full mx-auto mb-8 border-4 border-white/20 shadow-2xl object-cover" 
-          />
-          
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-            Hi, I'm <span className="text-accent">Yahia Hassan</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-white/90 mb-8 font-light">
-            Product Management Leader
-          </p>
-          <p className="text-lg text-white/80 max-w-2xl mx-auto mb-12 leading-relaxed">
-            Currently leading sports data generation platform development at Hudl. I am passionate about solving uncommon problems and helping businesses grow.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button 
-              onClick={() => scrollToSection('portfolio')}
-              className="bg-white text-secondary px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors shadow-lg"
+    <section className="mesh min-h-screen flex items-center relative overflow-hidden pt-28 pb-24" id="hero">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 items-center">
+          <div className="fade-in">
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-primary mb-6">
+              Cairo · Dubai · Remote-friendly
+            </p>
+
+            <h1
+              className="font-bold text-ink leading-[0.95] tracking-[-0.03em] mb-4"
+              style={{ fontSize: 'clamp(3.25rem, 10vw, 7.5rem)' }}
             >
-              View My Work
-            </button>
-            <button 
-              onClick={() => scrollToSection('contact')}
-              className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-secondary transition-colors"
-            >
-              Get In Touch
-            </button>
+              Yahia<br />Hassan
+            </h1>
+
+            <p className="font-hand text-2xl md:text-3xl text-accent -rotate-2 inline-block mb-6">
+              product manager, recovering founder
+            </p>
+
+            <p className="text-lg md:text-xl leading-relaxed text-ink/80 max-w-xl mb-10">
+              Product leader who turns messy sports data into platforms that print ARR — without pretending the users don't matter.
+            </p>
+
+            <div className="flex flex-wrap gap-3">
+              <button
+                onClick={() => scrollToSection('career')}
+                className="rounded-full border-2 border-ink/15 bg-white/70 px-5 py-2.5 text-sm font-semibold text-ink hover:border-ink/40 transition-colors"
+              >
+                Where I ship
+              </button>
+              <button
+                onClick={() => scrollToSection('portfolio')}
+                className="rounded-full border-2 border-ink/15 bg-white/70 px-5 py-2.5 text-sm font-semibold text-ink hover:border-ink/40 transition-colors"
+              >
+                What I've built
+              </button>
+              <button
+                onClick={() => scrollToSection('about')}
+                className="rounded-full border-2 border-ink/15 bg-white/70 px-5 py-2.5 text-sm font-semibold text-ink hover:border-ink/40 transition-colors"
+              >
+                How I got here
+              </button>
+            </div>
+          </div>
+
+          <div className="fade-in justify-self-center">
+            <div className="sticker rounded-3xl rotate-2 bg-white p-3 w-56 sm:w-72 md:w-80 hover:rotate-0 transition-transform duration-300 mx-auto lg:mx-0">
+              <img
+                src={heroImage}
+                alt="Yahia Hassan Professional Photo"
+                className="rounded-2xl w-full object-cover aspect-[4/5]"
+              />
+            </div>
           </div>
         </div>
       </div>
-      
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/60 animate-bounce">
+
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-primary animate-bounce">
         <ChevronDown className="h-8 w-8" />
       </div>
     </section>

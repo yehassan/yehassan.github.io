@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import Navigation from "@/components/navigation";
 import HeroSection from "@/components/hero-section";
-import AboutSection from "@/components/about-section";
+import StatsStrip from "@/components/stats-strip";
 import CareerSection from "@/components/career-section";
 import PortfolioSection from "@/components/portfolio-section";
+import AboutSection from "@/components/about-section";
 import ContactSection from "@/components/contact-section";
-import Footer from "@/components/footer";
 import FloatingCVButton from "@/components/floating-cv-button";
 
 export default function Home() {
@@ -15,7 +15,7 @@ export default function Home() {
       threshold: 0.1,
       rootMargin: '0px 0px -50px 0px'
     };
-    
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -23,7 +23,7 @@ export default function Home() {
         }
       });
     }, observerOptions);
-    
+
     document.querySelectorAll('.fade-in').forEach(el => {
       observer.observe(el);
     });
@@ -35,11 +35,11 @@ export default function Home() {
     <div className="min-h-screen">
       <Navigation />
       <HeroSection />
-      <AboutSection />
+      <StatsStrip />
       <CareerSection />
       <PortfolioSection />
+      <AboutSection />
       <ContactSection />
-      <Footer />
       <FloatingCVButton />
     </div>
   );

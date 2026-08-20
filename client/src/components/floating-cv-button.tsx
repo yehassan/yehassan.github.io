@@ -7,9 +7,9 @@ export default function FloatingCVButton() {
 
   return (
     <div className="fixed bottom-6 right-6 z-40">
-      <button 
+      <button
         onClick={handleCVDownload}
-        className="bg-accent text-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl hover:bg-accent/90 transition-all duration-300 flex items-center space-x-2 text-sm font-medium"
+        className="sticker bg-accent text-ink px-6 py-3 rounded-full font-semibold hover:-translate-y-0.5 transition-transform duration-300 flex items-center gap-2 text-sm"
       >
         <Download className="h-4 w-4" />
         <span>Download CV</span>

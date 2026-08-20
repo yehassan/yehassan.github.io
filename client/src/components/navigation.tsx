@@ -22,90 +22,69 @@ export default function Navigation() {
     setIsMenuOpen(false);
   };
 
+  const navLinkClass = "px-3 py-1.5 rounded-full text-sm font-medium text-ink/70 hover:text-ink hover:bg-mint/60 transition-colors";
+
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 glass-effect border-b border-white/20 transition-all duration-300 ${
-      isScrolled ? 'bg-secondary/90' : ''
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex-shrink-0">
-            <h1 className="text-xl font-bold text-white">Yahia Hassan</h1>
-          </div>
-          
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-4">
-              <button 
-                onClick={() => scrollToSection('about')}
-                className="text-white hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors"
-              >
-                About
-              </button>
-              <button 
-                onClick={() => scrollToSection('career')}
-                className="text-white hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors"
-              >
-                Career
-              </button>
-              <button 
-                onClick={() => scrollToSection('portfolio')}
-                className="text-white hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors"
-              >
-                Portfolio
-              </button>
-              <button 
-                onClick={() => scrollToSection('contact')}
-                className="text-white hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors"
-              >
-                Connect
-              </button>
-            </div>
-          </div>
-          
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <button 
-              type="button" 
-              className="text-white hover:text-accent focus:outline-none focus:text-accent"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-          </div>
+    <nav className="fixed top-3 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8">
+      <div className={`relative max-w-6xl mx-auto flex items-center justify-between h-14 pl-6 pr-2 rounded-full border-2 backdrop-blur-md transition-all duration-300 ${
+        isScrolled ? 'border-mint bg-paper/85 shadow-[0_10px_30px_-12px_rgba(8,51,47,0.25)]' : 'border-transparent bg-paper/70'
+      }`}>
+        <button
+          onClick={() => scrollToSection('hero')}
+          className="text-lg font-semibold text-ink"
+        >
+          Yahia Hassan
+        </button>
+
+        <div className="hidden md:flex items-center gap-1">
+          <button onClick={() => scrollToSection('career')} className={navLinkClass}>
+            Work
+          </button>
+          <button onClick={() => scrollToSection('about')} className={navLinkClass}>
+            Story
+          </button>
+          <button onClick={() => scrollToSection('portfolio')} className={navLinkClass}>
+            Projects
+          </button>
+          <button
+            onClick={() => scrollToSection('contact')}
+            className="ml-2 bg-accent text-ink px-4 py-1.5 rounded-full text-sm font-semibold hover:brightness-105 transition-all"
+          >
+            Say hi!
+          </button>
         </div>
-      </div>
-      
-      {/* Mobile Navigation Menu */}
-      {isMenuOpen && (
+
         <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 bg-secondary/90 backdrop-blur-lg">
-            <button 
-              onClick={() => scrollToSection('about')}
-              className="text-white hover:text-accent block px-3 py-2 rounded-md text-base font-medium w-full text-left"
-            >
-              About
+          <button
+            type="button"
+            className="text-ink hover:text-primary focus:outline-none p-2"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+
+        {isMenuOpen && (
+          <div className="md:hidden absolute top-16 left-0 right-0 bg-paper rounded-3xl border-2 border-mint shadow-xl p-3 flex flex-col gap-1">
+            <button onClick={() => scrollToSection('career')} className="text-ink/80 hover:text-ink hover:bg-mint/60 px-4 py-3 rounded-full text-base font-medium text-left transition-colors">
+              Work
             </button>
-            <button 
-              onClick={() => scrollToSection('career')}
-              className="text-white hover:text-accent block px-3 py-2 rounded-md text-base font-medium w-full text-left"
-            >
-              Career
+            <button onClick={() => scrollToSection('about')} className="text-ink/80 hover:text-ink hover:bg-mint/60 px-4 py-3 rounded-full text-base font-medium text-left transition-colors">
+              Story
             </button>
-            <button 
-              onClick={() => scrollToSection('portfolio')}
-              className="text-white hover:text-accent block px-3 py-2 rounded-md text-base font-medium w-full text-left"
-            >
-              Portfolio
+            <button onClick={() => scrollToSection('portfolio')} className="text-ink/80 hover:text-ink hover:bg-mint/60 px-4 py-3 rounded-full text-base font-medium text-left transition-colors">
+              Projects
             </button>
-            <button 
+            <button
               onClick={() => scrollToSection('contact')}
-              className="text-white hover:text-accent block px-3 py-2 rounded-md text-base font-medium w-full text-left"
+              className="mt-1 bg-accent text-ink px-4 py-3 rounded-full text-base font-semibold text-center hover:brightness-105 transition-all"
             >
-              Contact
+              Say hi!
             </button>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </nav>
   );
 }
