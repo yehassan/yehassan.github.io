@@ -4,12 +4,12 @@ import controlcastlogo1 from "@assets/images/controlcastlogo1.png";
 
 const experiences = [
   {
-    headline: "Teaching machines to watch football",
+    headline: "Owning the platforms behind the data",
     title: "Senior Product Manager",
-    company: "Hudl (from Hudl Statsbomb)",
+    company: "Hudl (from Hudl StatsBomb)",
     period: "2020 – Present",
-    description: "Leading product development on a sports data generation platform that powers a $9M ARR analytics product. Built the platform for American football event data generation that powers a $2M ARR analytics product. Reduced data generation time by 50%.",
-    skills: ["Product Strategy", "Agile Development", "Product Design", "AI/ML Integration"],
+    description: "Own the roadmap for two data platforms whose output feeds the customer-facing products and APIs behind $11M ARR. Led the 2025 migration of all post-match soccer collection — 300+ competitions, every collector and QA analyst retrained, delivery and quality unchanged — then consolidated duplicate collection across two product lines. The two together remove roughly $700K a year in cost. Before that, created the American football product from zero: the data specification, the rule engine that governs legal collection sequences, and the validation engine behind it.",
+    skills: ["Platform Strategy", "Data Quality", "Migrations", "AI/ML Integration"],
     image: hudlprint
   },
   {
@@ -17,17 +17,17 @@ const experiences = [
     title: "Product Manager & Head of New Business Lines",
     company: "WUZZUF",
     period: "2019 – 2020",
-    description: "Delivered the beta of WUZZUF Learning, an online learning marketplace serving 100K+ users in MENA.",
-    skills: ["Market Research", "Go-to-Market", "Cross-functional Leadership", "User Research"],
+    description: "Assessed eight possible new business lines against company capability, market and feasibility, with financial models for each and input from every department head — then led the chosen one, a courses platform, from zero to soft launch.",
+    skills: ["Market Research", "Business Cases", "0-to-1", "Cross-functional Leadership"],
     image: wuzzuflogo
   },
   {
     headline: "The founder scar — 0 to 1, bootstrapped",
     title: "Co-founder & Head of Product",
     company: "Controlcast",
-    period: "2017 – 2019",
-    description: "Started product management career launching ad-tech startup from 0 to 1 doing an average of $250K+ GMV per year, bootstrapped.",
-    skills: ["0-to-1", "Entrepreneurial Leadership", "Business & Product Strategy", "Product Design"],
+    period: "2017 – 2022",
+    description: "Co-founded a self-service digital out-of-home platform where any advertiser could book screens themselves: 200 buses on Amman's municipal routes, Carrefour stores and Careem cars. Reached 2,000+ customers and $250K in annual transaction value with a team of eight, counting Pepsi, Arab Bank and Royal Jordanian as clients. Designed every screen in the product; there was no designer. Raised a $200K SAFE. Company ceased operations in 2022.",
+    skills: ["0-to-1", "Product Design", "Commercial", "Entrepreneurial Leadership"],
     image: controlcastlogo1
   }
 ];

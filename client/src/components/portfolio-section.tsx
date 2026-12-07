@@ -1,11 +1,24 @@
 import hudlsbradar from "@assets/images/hudlsbradar.png";
 import hudliq from "@assets/images/hudliq.png";
 import controlcastdiagram from "@assets/images/controlcastdiagram.png";
+import playbookpad from "@assets/images/playbookpad.png";
 
-const projects = [
+interface Project {
+  title: string;
+  description: string;
+  tags: string[];
+  metricValue: string;
+  metricUnit: string;
+  status: string;
+  statusClass: string;
+  image: string;
+  href?: string;
+}
+
+const projects: Project[] = [
   {
     title: "Global Football Event Data Generation Platform",
-    description: "Led development of Global football event data generation app that provides all event data for Hudl Statsbomb.",
+    description: "Own the roadmap for the global football data platform behind Hudl StatsBomb. In 2025 led its migration to a new stack — 300+ competitions moved, no change to what customers receive, ~$300K a year saved.",
     tags: ["Data Product", "AI/ML"],
     metricValue: "$9M",
     metricUnit: "ARR",
@@ -15,7 +28,7 @@ const projects = [
   },
   {
     title: "American Football Event Data Generation Platform",
-    description: "Led development of American football event data generation app that provides all FBS, FCS, and NFL event data for HudlIQ.",
+    description: "Created the product from zero: the data specification, the rule engine and the validation engine behind it. Took data accuracy from 60% to 95%, then split delivery into two stages so the bulk lands the morning after a game.",
     tags: ["Data Product", "AI/ML"],
     metricValue: "$2M",
     metricUnit: "ARR",
@@ -25,13 +38,24 @@ const projects = [
   },
   {
     title: "Digital Out-of-Home Advertising Marketplace",
-    description: "Co-founded, bootstrapped, and led product on a marketplace platform connecting 100+ digital out of home screens with 2000+ customers. Shutdown after four years.",
+    description: "Co-founded and led product on a self-service platform connecting advertisers to 100+ screens — 200 buses, Carrefour, Careem cars. 2,000+ customers, $250K annual transaction value, $200K SAFE raised. Closed in 2022.",
     tags: ["E-commerce", "Marketplace"],
     metricValue: "$250K",
     metricUnit: "GMV",
     status: "Sunset",
     statusClass: "text-slate-500",
     image: controlcastdiagram
+  },
+  {
+    title: "Playbook Pad",
+    description: "Side project: sketch an American football play and get a broadcast-quality animated diagram back. Built and shipped end to end — spec, app, tests, deployment.",
+    tags: ["Side Project", "Product Design"],
+    metricValue: "Live",
+    metricUnit: "app",
+    status: "Live",
+    statusClass: "text-green-700",
+    image: playbookpad,
+    href: "https://playbookpad.com/"
   }
 ];
 
@@ -47,7 +71,7 @@ export default function PortfolioSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project) => (
             <div
               key={project.title}
@@ -69,7 +93,13 @@ export default function PortfolioSection() {
                 <div className="text-3xl font-bold text-primary mb-1">
                   {project.metricValue} <span className="text-lg font-semibold">{project.metricUnit}</span>
                 </div>
-                <h3 className="text-lg font-bold text-ink mb-2 leading-snug">{project.title}</h3>
+                <h3 className="text-lg font-bold text-ink mb-2 leading-snug">
+                  {project.href ? (
+                    <a href={project.href} target="_blank" rel="noopener noreferrer" className="hover:text-primary underline decoration-accent/60 decoration-2 underline-offset-2">
+                      {project.title} ↗
+                    </a>
+                  ) : project.title}
+                </h3>
                 <p className="text-sm text-ink/70 leading-relaxed mb-4 flex-1">
                   {project.description}
                 </p>

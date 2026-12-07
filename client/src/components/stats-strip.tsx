@@ -1,8 +1,8 @@
 const stats = [
-  { value: "$9M", unit: "ARR", caption: "analytics product powered by my platform" },
-  { value: "50%", unit: "", caption: "faster sports-data generation" },
-  { value: "100K+", unit: "", caption: "learners served in MENA" },
-  { value: "$250K+", unit: "GMV", caption: "bootstrapped from zero" },
+  { value: "$11M", unit: "ARR", caption: "in products fed by the platforms I own" },
+  { value: "$700K", unit: "/yr", caption: "collection cost removed, 2025–26" },
+  { value: "300+", unit: "", caption: "competitions migrated with no customer-visible change" },
+  { value: "60→95%", unit: "", caption: "data accuracy on the American football product" },
 ];
 
 function StatItem({ value, unit, caption }: { value: string; unit: string; caption: string }) {

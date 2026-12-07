@@ -22,12 +22,20 @@ export default function AboutSection() {
           </div>
 
           <div className="fade-in">
-            <p className="text-xl leading-relaxed text-ink/85 mb-8">
-              My path to product management has been non-linear. From managing quality systems on a $45 billion infrastructure project, to co-founding an ad-tech startup, to building AI-assisted sports data generation platforms, each experience taught me that the best products emerge from truly understanding both user needs and business realities.
+            <p className="text-xl leading-relaxed text-ink/85 mb-6">
+              Ten years in, the path still looks non-linear: a family market-research firm run with my father, quality and
+              reporting systems on a $45B infrastructure programme in Doha, a 0→1 ad-tech startup I co-founded, four months
+              at dubizzle shipping Pay &amp; Ship, and now the data platforms behind Hudl's football products.
+            </p>
+
+            <p className="text-lg leading-relaxed text-ink/75 mb-8">
+              What connects them is the same instinct — take something ambiguous and operationally messy, work out what
+              actually matters, and ship something people use. I started as a founder, so I read product decisions as
+              business decisions, and I go deep enough to prototype the risky parts myself.
             </p>
 
             <blockquote className="font-hand text-3xl md:text-4xl text-secondary leading-tight -rotate-1 max-w-md">
-              "the best products emerge from truly understanding users and business realities"
+              "make the messy thing work, then make it trustworthy"
             </blockquote>
           </div>
         </div>

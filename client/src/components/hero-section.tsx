@@ -15,7 +15,7 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 items-center">
           <div className="fade-in">
             <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-primary mb-6">
-              Cairo · Dubai · Remote-friendly
+              Cairo, Egypt · open to Dubai, Abu Dhabi, Riyadh
             </p>
 
             <h1
@@ -26,11 +26,11 @@ export default function HeroSection() {
             </h1>
 
             <p className="font-hand text-2xl md:text-3xl text-accent -rotate-2 inline-block mb-6">
-              product manager, recovering founder
+              senior product manager, recovering founder
             </p>
 
             <p className="text-lg md:text-xl leading-relaxed text-ink/80 max-w-xl mb-10">
-              Product leader who turns messy sports data into platforms that print ARR — without pretending the users don't matter.
+              I turn ambiguous, operationally messy problems into products that ship — then keep them honest on quality, cost and delivery.
             </p>
 
             <div className="flex flex-wrap gap-3">

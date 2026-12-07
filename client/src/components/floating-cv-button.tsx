@@ -2,7 +2,7 @@ import { Download } from "lucide-react";
 
 export default function FloatingCVButton() {
   const handleCVDownload = () => {
-    window.open("/Yahia_Hassan_CV_GPM_Head.pdf", "_blank");
+    window.open("/Yahia_Hassan_CV.pdf", "_blank");
   };
 
   return (

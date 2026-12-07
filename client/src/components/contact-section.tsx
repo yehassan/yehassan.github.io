@@ -24,7 +24,7 @@ export default function ContactSection() {
           </p>
 
           <a
-            href="https://bit.ly/linkedinPP"
+            href="https://www.linkedin.com/in/yahiaelshall/"
             target="_blank"
             rel="noopener noreferrer"
             className="sticker inline-flex items-center gap-2.5 rounded-full bg-accent text-ink px-8 py-4 text-lg font-bold hover:-translate-y-0.5 transition-transform"
