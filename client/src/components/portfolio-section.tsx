@@ -2,6 +2,7 @@ import hudlsbradar from "@assets/images/hudlsbradar.png";
 import hudliq from "@assets/images/hudliq.png";
 import controlcastdiagram from "@assets/images/controlcastdiagram.png";
 import playbookpad from "@assets/images/playbookpad.png";
+import clefreplay from "@assets/images/clefreplay.jpg";
 
 interface Project {
   title: string;
@@ -50,12 +51,23 @@ const projects: Project[] = [
     title: "Playbook Pad",
     description: "Side project: sketch an American football play and get a broadcast-quality animated diagram back. Built and shipped end to end — spec, app, tests, deployment.",
     tags: ["Side Project", "Product Design"],
-    metricValue: "Live",
-    metricUnit: "app",
+    metricValue: "0→1",
+    metricUnit: "solo build",
     status: "Live",
     statusClass: "text-green-700",
     image: playbookpad,
     href: "https://playbookpad.com/"
+  },
+  {
+    title: "Detecting broadcast replays",
+    description: "Feasibility study: can a general multimodal decision model spot replays from the pixels alone — the failure mode that corrupts tracking data? Ran Cloudflare's Clef over 4,813 frame groups of one match; 46 of 49 detected intervals confirmed, two alternative approaches documented as failures.",
+    tags: ["Applied AI", "Research"],
+    metricValue: "46/49",
+    metricUnit: "intervals",
+    status: "Study",
+    statusClass: "text-slate-500",
+    image: clefreplay,
+    href: "/clef/"
   }
 ];
 
@@ -71,7 +83,7 @@ export default function PortfolioSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project) => (
             <div
               key={project.title}

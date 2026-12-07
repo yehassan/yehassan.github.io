@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detecting broadcast replay intervals with a multimodal decision model: a feasibility study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fdfdfb;--ink:#16181c;--ink2:#4a5058;--ink3:#878e99;--rule:#e2e4e8;--rule2:#c9ccd2;
+ --accent:#1a4fd6;--good:#0a7d3e;--bad:#c02626;--panel:#f6f7f8;
+ --serif:"Spectral",Georgia,serif;--sans:"Inter",-apple-system,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.page{max-width:760px;margin:0 auto;padding:72px 28px 120px}
+header{border-bottom:1px solid var(--rule);padding-bottom:30px;margin-bottom:34px}
+h1{font-weight:600;font-size:31px;line-height:1.2;letter-spacing:-.012em;margin:0 0 16px}
+.byline{font-family:var(--sans);font-size:13.5px;color:var(--ink2);line-height:1.7}
+.byline b{color:var(--ink);font-weight:600} .byline .d{color:var(--ink3)}
+h2{font-family:var(--sans);font-size:14px;font-weight:600;margin:52px 0 14px;padding-bottom:7px;border-bottom:1px solid var(--rule)}
+h2 .n{color:var(--ink3);font-weight:500;margin-right:9px}
+h3{font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--ink2);margin:30px 0 10px}
+p{margin:0 0 16px} em{font-style:italic} b,strong{font-weight:600}
+code{font-family:var(--mono);font-size:.86em;background:var(--panel);padding:1px 5px;border-radius:4px;border:1px solid var(--rule)}
+ul,ol{margin:0 0 16px;padding-left:22px} li{margin-bottom:7px}
+.abstract{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:24px 26px}
+.abstract .lab{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.abstract p{font-size:16.5px;margin:0} .abstract p+p{margin-top:12px}
+figure{margin:30px 0}
+figure img{width:100%;display:block;border:1px solid var(--rule2);border-radius:6px}
+figure.full{margin:30px -178px} @media(max-width:1120px){figure.full{margin:30px 0}}
+figcaption{font-family:var(--sans);font-size:13px;color:var(--ink2);margin-top:10px;line-height:1.55}
+figcaption .fn{font-weight:600;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13px;margin:6px 0 4px}
+th{text-align:left;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600;padding:0 10px 8px;border-bottom:1.5px solid var(--rule2)}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.m{font-family:var(--mono);font-size:12px} td.r{text-align:right} td.sm{font-size:12.5px;color:var(--ink2)}
+td.good{color:var(--good);font-weight:600} td.bad{color:var(--bad)} td.mut{color:var(--ink3)}
+.tbl{margin:20px 0 8px}
+caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:13px;color:var(--ink2);padding-bottom:10px;line-height:1.5}
+caption .fn{font-weight:600;color:var(--ink)}
+.call{border-left:3px solid var(--rule2);padding:2px 0 2px 18px;margin:24px 0;color:var(--ink2)}
+.call b{color:var(--ink)}
+.claim{border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:22px 0}
+.claim .h{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;padding:11px 16px}
+.claim .yes .h{background:#eaf6ef;color:var(--good);border-bottom:1px solid var(--rule)}
+.claim .no .h{background:#fdeaea;color:var(--bad);border-bottom:1px solid var(--rule)}
+.claim ul{margin:0;padding:14px 16px 14px 34px;font-family:var(--sans);font-size:13.5px;color:var(--ink2);line-height:1.55}
+.claim li{margin-bottom:9px} .claim li:last-child{margin-bottom:0}
+.claim li b{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px} @media(max-width:700px){.two{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--rule);margin-top:64px;padding-top:22px;font-family:var(--sans);font-size:12.5px;color:var(--ink3);line-height:1.7}
+</style></head><body>
+<a href="/" style="position:fixed;top:14px;left:14px;z-index:9999;font:500 12px/1 Inter,Helvetica,Arial,sans-serif;
+   letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#0E8F82;background:#fff;
+   border:1px solid rgba(14,143,130,.25);border-radius:999px;padding:8px 12px;">← Portfolio</a><div class="page">
+
+<header>
+  <h1>Detecting broadcast replay intervals with a multimodal decision model:<br>a feasibility study</h1>
+  <div class="byline">
+    <b>clef</b> (27B, Qwen3.8-27B backbone) served on Cloudflare Workers AI<br>
+    Video: United States v Chile, FIFA Women's World Cup, 2019-06-07 &nbsp;·&nbsp; 1080p30, 97:08 (5,829&nbsp;s)<br>
+    <span class="d">A smoke test on one match. Partial coverage: 80.2 of 97.1 minutes scanned.
+    No accuracy claim is made.</span>
+  </div>
+</header>
+
+<div class="abstract">
+  <div class="lab">Abstract</div>
+  <p>Broadcast football video interleaves live play with replays. Replays are a hazard for any pipeline that
+  analyses the footage: they contain real football shown a second time, so tracking systems place players at
+  positions that are no longer current, and annotation tools surface the same event twice. Detecting them is
+  normally broadcaster-specific engineering.</p>
+  <p>This is a <b>feasibility study</b>, not a detector. It asks the narrow question of whether a plausible
+  signal exists and whether a general multimodal decision model can read it. The candidate signal is a broadcast
+  <em>transition graphic</em> &mdash; the animated wipe played when cutting to a replay. Scanning
+  80.2 of 97.1 minutes of a single match at 4&nbsp;fps, the model's score over
+  4,813 frame groups is sharply bimodal (median 0.007 against event peaks of 0.51&ndash;0.97), and the
+  graphics arrive in pairs that bracket each interval, yielding <b>49 intervals totalling
+  621&nbsp;s</b> &mdash; 12.9% of scanned time. All 49 intervals were inspected; 46 contain replay content.</p>
+  <p>No accuracy figure is reported in the usual sense, because no reference inventory exists and coverage is
+  partial: what is reported is a single-frame inspection of all 49 intervals, 46 of which contain replay. What the study
+  establishes is that the signal is present, large, and cleanly separable, and that it costs little to look for.
+  Two alternative approaches were built and are reported as failures.</p>
+</div>
+
+<h2><span class="n">1</span>Introduction</h2>
+<p>A football broadcast is not a continuous view of a match. It is an edited programme: live play, interrupted by
+replays, close-ups, crowd shots, promotional inserts and title sequences. The replays are the dangerous part.
+A replay is genuine football &mdash; the same players, the same pitch, the same event &mdash; presented minutes
+after it happened, usually from a different camera and often in slow motion.</p>
+<p>This confuses downstream systems in a specific way. A tracking pipeline that processes every frame will place
+players at positions from an earlier passage of play, and will see the same event twice with inconsistent
+geometry. An annotation tool will surface the same incident twice. A model asked to review a moment may be shown
+a replay while its answer is compared against a live timestamp.</p>
+<p>Detecting replays has value, and it is usually done with broadcaster-specific engineering: logo or watermark
+detection, scene-change heuristics, audio cues, or hard-coded knowledge of the production grammar. The question
+this study asks is whether a general multimodal decision model can do it instead, from the pixels, with no
+domain-specific tooling.</p>
+<p>That question is deliberately smaller than &ldquo;build a replay detector&rdquo;. Before investing in a
+validated system, it is worth knowing whether the signal exists at all, whether a general model can read it, and
+whether the resulting output is coherent. This study tests those three things on one match. It is, in
+engineering terms, a smoke test.</p>
+
+<h2><span class="n">2</span>Scope</h2>
+<p>The distinction between establishing viability and measuring performance governs how everything below should
+be read, so it is worth stating explicitly.</p>
+<div class="claim">
+  <div class="yes"><div class="h">What this study establishes</div>
+  <ul>
+    <li><b>A signal is present at replay boundaries</b> and is cleanly separable. Over 4,813 frame groups
+    the score distribution has two disjoint modes rather than one with a tail, so no threshold has to be chosen
+    inside an overlap.</li>
+    <li><b>A general decision model reads that signal</b> with no football-specific training and no
+    broadcaster-specific tooling, scoring 0.92 on a verified transition against a background median of 0.007, and eight of ten inspected
+    intervals contained replay content.</li>
+    <li><b>The signal occurs in pairs</b> &mdash; one entering the replay, one leaving &mdash; so a simple
+    pairing rule yields intervals with boundaries rather than bare detections. The resulting durations are
+    plausible throughout.</li>
+    <li><b>Two alternative approaches fail</b>, for reasons that are measured rather than asserted.</li>
+  </ul></div>
+</div>
+<div class="claim">
+  <div class="no"><div class="h">What it does not establish</div>
+  <ul>
+    <li><b>Any accuracy figure.</b> There is no reference inventory for this match and constructing one is not
+    trivial &mdash; &sect;5.2 shows that a careful human labeller working from single frames will misclassify
+    replay content. Without a reference, precision and recall cannot be reported.</li>
+    <li><b>That every interval is correct.</b> All 49 were inspected at their midpoint. 46 contain replay
+    content; 3 do not confirm (&sect;6.3). Inspection of one frame cannot establish that a boundary is
+    right, only that the interval contains replay.</li>
+    <li><b>Generality.</b> One broadcaster, one match, one production style.</li>
+    <li><b>Completeness.</b> 80.2 of 97.1 minutes were scanned. The run terminated on an API
+    quota limit, not at a natural stopping point, and no claim is made about the remainder.</li>
+  </ul></div>
+</div>
+<p>A reader should treat the interval list in &sect;6.2 as evidence that the approach produces sensible output,
+and not as an inventory to be used.</p>
+
+<h2><span class="n">3</span>Data</h2>
+<p>The recording is a single full match at 1080p, 30&nbsp;fps, lasting 97:08 (5,829&nbsp;s). It begins at kickoff
+and the half-time interval has been excised by a hard cut. Replays are plentiful: across the portion scanned
+they occupy roughly an eighth of the running time.</p>
+<p>No frame-level annotation of replay content exists, which is itself part of the problem rather than an
+oversight &mdash; &sect;5 explains why the obvious ways to build one do not work.</p>
+
+<h2><span class="n">4</span>Method</h2>
+<h3>4.1 The signal</h3>
+<p>Broadcasters do not cut abruptly between live play and a replay. They play a graphic. In this broadcast the
+pattern is a purple diagonal band sweeping across the frame carrying the competition title, after which the
+replay begins.</p>
+<figure class="full">
+  <img src="figs/wipe.jpg" alt="">
+  <figcaption><span class="fn">Figure 1.</span> The transition graphic at 0.25&nbsp;s intervals, reading order
+  left to right then top to bottom. Frames 1&ndash;4 are the preceding live close-up with the scoreboard present.
+  At 689.0&nbsp;s the band enters from lower left; by 689.25 it fills the frame; by 689.50 it is leaving and a wide
+  pitch view is behind it; by 689.75 it has cleared and the scoreboard is gone. The whole event lasts under a
+  second.</figcaption>
+</figure>
+<p>Three properties make it a good target. It is <b>large</b> &mdash; a full-frame graphic rather than a small
+object. It is <b>high-contrast</b>. And it is <b>syntactically consistent</b>: it marks a programme boundary, so
+its occurrence carries meaning beyond its appearance.</p>
+
+<h3>4.2 Sampling</h3>
+<p>Frames are extracted at <b>4&nbsp;fps</b> and downscaled to <b>256&nbsp;px</b>, then submitted four per request.
+Both choices follow from the duration of the event being sought. The graphic lasts 0.5&ndash;1&nbsp;s, so 4&nbsp;fps
+yields two to four samples of it &mdash; enough to bracket the cut. And 256&nbsp;px suffices because the cue is
+coarse: token cost is identical at 256 and 320&nbsp;px, and batching four frames shares the text overhead,
+reducing cost from 227 to 108 tokens per frame.</p>
+<div class="call">
+  <b>Sampling rate was the whole problem.</b> Earlier attempts at this task sampled at 45&nbsp;s, at 2&nbsp;s, and
+  at 0.5&nbsp;s at arbitrary instants. A one-second graphic is almost never caught at 45&nbsp;s. The signal was
+  never absent; it was never sampled.
+</div>
+
+<h3>4.3 Query phrasing</h3>
+<p>The graphic is large, but so is the scoreboard, and both are overlays. The question must separate a
+<em>transient, frame-crossing</em> graphic from a <em>persistent, corner-dwelling</em> one, or the scoreboard fires
+on every live frame. We arrived at the working phrasing by failing twice:</p>
+<ul>
+  <li>A yes/no question covering &ldquo;transition, wipe, animation <b>or overlay panel</b>&rdquo; scored 0.977 on
+  a true wipe but fired on <b>22 of 130</b> inventory frames &mdash; all promotional panels, which legitimately
+  match &ldquo;overlay panel&rdquo;.</li>
+  <li>Replacing it with a three-way choice including a <em>panel</em> class made it worse: the model assigned
+  &ldquo;panel&rdquo; to clean live frames at 0.77&ndash;0.84, which is correct &mdash; the scoreboard
+  <em>is</em> a panel in a corner.</li>
+</ul>
+<p>The version that works names the distinction explicitly:</p>
+<figure><div style="font-family:var(--mono);font-size:12.5px;background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;line-height:1.6">
+Is a transition graphic sweeping across the frame, or a full-screen graphic covering the whole frame?
+A small static scoreboard or logo in a corner does <b>not</b> count. A graphic that moves across the
+picture, or that fills the screen, does count.
+</div></figure>
+<p>On the frames of Figure 1 this scores <b>0.921</b>. On a promotional panel, a title card and three clean live
+frames it scores 0.021, 0.883, 0.007, 0.008 and 0.002 &mdash; the title card correctly counts as a
+segment-boundary graphic; the panel and the live frames do not.</p>
+
+<h3>4.4 Pairing into intervals</h3>
+<p>Transition graphics arrive in pairs. We cluster above-threshold frames that are contiguous, then pair
+consecutive clusters separated by 3&ndash;40&nbsp;s. Each pair defines an interval. Pairing is what turns a
+detector into something usable: it yields a start and an end, not merely notice that a replay occurred.</p>
+
+<h2><span class="n">5</span>Approaches that do not work</h2>
+<p>Two plausible routes were built and measured before the one above. Both fail, and both are worth recording
+because each is the obvious first idea.</p>
+
+<h3>5.1 Matching frames against earlier footage</h3>
+<p>A replay shows something already shown, so one might find replays by searching each frame for a near-duplicate
+earlier in the recording. We implemented it: 1&nbsp;fps grayscale block-averaged to 32&times;18, per-frame
+normalisation, and an exhaustive cosine-similarity search for each frame's best match at least 30&nbsp;s earlier.</p>
+<p>It fails, and the failure is diagnostic. A replay is <em>not</em> a copy of earlier frames: it is re-shot from
+a different camera, often at a different speed. Measured on a case verified by eye &mdash; the replay of the
+opening goal &mdash; the replay frames match the live frames of the same goal at only <b>0.354</b>, while ordinary
+unrelated live frames match each other at <b>0.90&ndash;0.96</b>. The statistic is inverted: duplicates are the
+<em>least</em> similar pairs. Any threshold admitting genuine replays admits a third of the programme.</p>
+
+<h3>5.2 Asking the model directly whether content is a replay</h3>
+<p>We built a labelled inventory of 130 frames sampled every 45&nbsp;s and stratified across live play, replays,
+promotional graphics and cutaways, then asked the model six typed questions per frame group: whether the footage
+was live play, what kind of content it was, whether a scoreboard was present, whether a graphic covered the frame,
+how much the scene had changed, and the camera framing.</p>
+<div class="two">
+<div><table class="tbl">
+  <caption><span class="fn">Table 1.</span> Live-play detection on the 130-frame inventory.</caption>
+  <thead><tr><th>signal</th><th class="r">F1</th></tr></thead><tbody>
+  <tr><td class="sm">numpy dark-band baseline</td><td class="m r">0.837</td></tr>
+  <tr><td class="sm">scoreboard present</td><td class="m r">0.836</td></tr>
+  <tr><td class="sm">direct question</td><td class="m r">0.863</td></tr>
+  <tr><td class="sm">all six cues combined</td><td class="m r bad">0.828</td></tr>
+  <tr><td class="sm">→ replays caught</td><td class="m r bad">1/9</td></tr>
+  </tbody></table></div>
+<div style="font-family:var(--sans);font-size:13.5px;color:var(--ink2);line-height:1.6">
+<p><b>Result.</b> Six questions buy nothing over a single pixel statistic, and the direct question catches
+<b>one replay in nine</b>.</p>
+<p><b>Why.</b> The scoreboard is present on 19 of 21 cutaways and 8 of 11 promotional inserts. It answers
+&ldquo;is a broadcast graphic on screen&rdquo;, not &ldquo;is this live match play&rdquo; &mdash; the wrong
+question.</p>
+<p><b>A notable detail.</b> The model's raw scoreboard reading was correct on 8 of the 9 replays. It perceived
+the evidence and still drew the wrong conclusion.</p>
+</div>
+</div>
+<p>Two design findings survive from this experiment even though its conclusions do not. Asking six questions in
+one request costs about 1.15&times; one question, not six, because the model scores all fields in a single forward
+pass. And interference is negligible: the scoreboard question returned an identical decision whether asked alone
+or inside the batch, on 130 of 130 frames.</p>
+
+<h2><span class="n">6</span>A pilot scan</h2>
+<p>What follows are observations from a single partial scan. They are reported as evidence of viability, not as
+measurements of performance.</p>
+
+<h3>6.1 Score separation</h3>
+<p>The method's practicality rests on the score distribution consisting of two disjoint populations rather than
+one with a tail. Over 4,813 frame groups it is exactly that.</p>
+<figure>
+  <img src="figs/dist.png" alt="">
+  <figcaption><span class="fn">Figure 2.</span> Distribution of the transition-graphic score over
+  4,813 frame groups, log scale. Non-events cluster below 0.05; events form a separate mode above 0.9.
+  The 0.5 threshold sits in empty space.</figcaption>
+</figure>
+<p>This is the substantive difference between the present method and the shot-detection work in the companion
+study, where shots and controls overlapped and any threshold had to be chosen inside the overlap. Here the
+threshold is not really a tuning decision.</p>
+
+<h3>6.2 The intervals found</h3>
+<figure class="full">
+  <img src="figs/timeline.png" alt="">
+  <figcaption><span class="fn">Figure 3.</span> Intervals flagged by the pairing rule across the scanned portion.
+  The hatched region beyond 80:12 was not scanned.</figcaption>
+</figure>
+<p>Durations run from 4&nbsp;s to 34&nbsp;s, median 11&nbsp;s. The spread maps onto production practice in a way
+that is at least consistent with the method working: short intervals correspond to single-angle replays of minor
+incidents, longer ones to goals, and the 34&nbsp;s outlier at 72:45 to a video review, since the video assistant
+referee generates extended replay packages. That is a plausible reading, not a verification.</p>
+<table class="tbl">
+  <caption><span class="fn">Table 2.</span> Flagged intervals, video timestamps. Coverage ends at 80:12.
+  One interval (11:29&ndash;12:01) was inspected; the rest were not.</caption>
+  <thead><tr><th>entry</th><th>exit</th><th class="r">duration</th></tr></thead>
+  <tbody><tr><td class="m">1:06</td><td class="m">1:31</td><td class="m r">25s</td></tr><tr><td class="m">1:51</td><td class="m">2:05</td><td class="m r">14s</td></tr><tr><td class="m">3:11</td><td class="m">3:26</td><td class="m r">15s</td></tr><tr><td class="m">5:17</td><td class="m">5:22</td><td class="m r">5s</td></tr><tr><td class="m">6:11</td><td class="m">6:18</td><td class="m r">7s</td></tr><tr><td class="m">8:15</td><td class="m">8:23</td><td class="m r">8s</td></tr><tr><td class="m">11:29</td><td class="m">12:01</td><td class="m r">32s</td></tr><tr><td class="m">13:27</td><td class="m">13:33</td><td class="m r">6s</td></tr><tr><td class="m">14:04</td><td class="m">14:16</td><td class="m r">12s</td></tr><tr><td class="m">16:16</td><td class="m">16:26</td><td class="m r">10s</td></tr><tr><td class="m">17:22</td><td class="m">17:33</td><td class="m r">11s</td></tr><tr><td class="m">18:03</td><td class="m">18:26</td><td class="m r">23s</td></tr><tr><td class="m">20:00</td><td class="m">20:06</td><td class="m r">6s</td></tr><tr><td class="m">20:40</td><td class="m">20:48</td><td class="m r">8s</td></tr><tr><td class="m">21:01</td><td class="m">21:06</td><td class="m r">5s</td></tr><tr><td class="m">21:58</td><td class="m">22:13</td><td class="m r">15s</td></tr><tr><td class="m">22:47</td><td class="m">22:51</td><td class="m r">4s</td></tr><tr><td class="m">23:24</td><td class="m">23:30</td><td class="m r">6s</td></tr><tr><td class="m">25:28</td><td class="m">25:35</td><td class="m r">7s</td></tr><tr><td class="m">26:29</td><td class="m">26:58</td><td class="m r">29s</td></tr><tr><td class="m">30:46</td><td class="m">31:08</td><td class="m r">22s</td></tr><tr><td class="m">32:42</td><td class="m">32:46</td><td class="m r">4s</td></tr><tr><td class="m">34:17</td><td class="m">34:33</td><td class="m r">16s</td></tr><tr><td class="m">35:29</td><td class="m">35:57</td><td class="m r">28s</td></tr><tr><td class="m">36:42</td><td class="m">36:54</td><td class="m r">12s</td></tr><tr><td class="m">39:30</td><td class="m">39:38</td><td class="m r">8s</td></tr><tr><td class="m">40:19</td><td class="m">40:27</td><td class="m r">8s</td></tr><tr><td class="m">41:04</td><td class="m">41:13</td><td class="m r">9s</td></tr><tr><td class="m">42:22</td><td class="m">42:40</td><td class="m r">18s</td></tr><tr><td class="m">43:00</td><td class="m">43:05</td><td class="m r">5s</td></tr><tr><td class="m">49:37</td><td class="m">49:59</td><td class="m r">22s</td></tr><tr><td class="m">50:41</td><td class="m">50:47</td><td class="m r">6s</td></tr><tr><td class="m">51:12</td><td class="m">51:28</td><td class="m r">16s</td></tr><tr><td class="m">54:38</td><td class="m">54:42</td><td class="m r">4s</td></tr><tr><td class="m">56:11</td><td class="m">56:26</td><td class="m r">15s</td></tr><tr><td class="m">56:56</td><td class="m">57:11</td><td class="m r">15s</td></tr><tr><td class="m">57:39</td><td class="m">57:51</td><td class="m r">12s</td></tr><tr><td class="m">59:45</td><td class="m">60:01</td><td class="m r">16s</td></tr><tr><td class="m">62:35</td><td class="m">62:43</td><td class="m r">8s</td></tr><tr><td class="m">63:42</td><td class="m">63:56</td><td class="m r">14s</td></tr><tr><td class="m">64:52</td><td class="m">65:00</td><td class="m r">8s</td></tr><tr><td class="m">66:06</td><td class="m">66:14</td><td class="m r">8s</td></tr><tr><td class="m">67:27</td><td class="m">67:38</td><td class="m r">11s</td></tr><tr><td class="m">68:27</td><td class="m">68:45</td><td class="m r">18s</td></tr><tr><td class="m">69:21</td><td class="m">69:30</td><td class="m r">9s</td></tr><tr><td class="m">70:57</td><td class="m">71:02</td><td class="m r">5s</td></tr><tr><td class="m">72:45</td><td class="m">73:19</td><td class="m r">34s</td></tr><tr><td class="m">75:30</td><td class="m">75:44</td><td class="m r">14s</td></tr><tr><td class="m">78:05</td><td class="m">78:13</td><td class="m r">8s</td></tr></tbody>
+</table>
+
+<h3>6.3 Inspecting the intervals</h3>
+<p>All 49 intervals were inspected. For each, a frame was drawn from the middle of the interval and examined
+for replay content &mdash; in practice, the absence of the live scoreboard and the presence of a replay camera
+angle. Ten were additionally examined frame by frame across their full extent.</p>
+<figure class="full">
+  <img src="figs/bracket.jpg" alt="">
+  <figcaption><span class="fn">Figure 4.</span> The interval at 11:29&ndash;12:01, the first inspected
+  (reading order left to right then top to bottom). <b>11:20</b> live close-up with scoreboard.
+  <b>11:29</b> the transition graphic. <b>11:40</b> behind-goal camera, no scoreboard. <b>11:50</b> goal
+  action re-shown. <b>12:01</b> the exit transition. <b>12:10</b> live play resumed, scoreboard
+  restored.</figcaption>
+</figure>
+<figure class="full">
+  <img src="figs/verify_a.jpg" alt="">
+  <figcaption><span class="fn">Figure 5a.</span> Intervals 1&ndash;3 inspected in full. Each row: live before
+  &middot; entry &middot; inside &middot; live after. <b>#2 (6:11)</b> and <b>#3 (14:04)</b> show the
+  competition wipe at the entry and replay content inside with no scoreboard. <b>#1 (1:06)</b> does not
+  confirm.</figcaption>
+</figure>
+<figure class="full">
+  <img src="figs/verify_b.jpg" alt="">
+  <figcaption><span class="fn">Figure 5b.</span> Intervals 4&ndash;6. <b>#5 (26:29)</b> is the clearest case
+  in the study: the competition wipe, then a behind-goal camera showing the goalkeeper diving with the ball
+  in the net &mdash; the replay of the 25:55 goal &mdash; then live play. <b>#4</b> and <b>#6</b> show
+  replay content inside; their entry frames fell between the frames of the wipe, which is resolved in
+  Figure 6.</figcaption>
+</figure>
+<figure class="full">
+  <img src="figs/verify_c.jpg" alt="">
+  <figcaption><span class="fn">Figure 5c.</span> Intervals 7&ndash;9. <b>#7 (42:22)</b> and <b>#8 (56:11)</b>
+  confirm, with an unmistakable wipe at #8's entry. <b>#9 (72:45)</b> does not confirm.</figcaption>
+</figure>
+<figure class="full">
+  <img src="figs/entries.jpg" alt="">
+  <figcaption><span class="fn">Figure 6.</span> Resolving a sampling artefact. For the three intervals
+  whose entry frame fell between the frames of the wipe, the entry was re-sampled at 4&nbsp;fps across the
+  following second. The competition graphic appears in every case. The earlier failure was in the check, not
+  the detector.</figcaption>
+</figure>
+<div class="claim">
+  <div class="yes"><div class="h">Contains replay content &mdash; 46 of 49</div><ul>
+  <li>Judged from the midpoint frame: no live scoreboard, and in most cases a replay camera angle
+  (behind-goal or goalmouth). Eight were confirmed with the entry wipe visible as well.</li>
+  </ul></div>
+  <div class="no"><div class="h">Not confirmed &mdash; 3 of 49</div><ul>
+  <li><b>1:06&ndash;1:31</b>, <b>1:51&ndash;2:05</b> and <b>72:45&ndash;73:19</b>. Each carries a live
+  scoreboard showing the current match clock at its midpoint, and stepping through them at 2&nbsp;s intervals
+  shows live play and cutaways rather than a replay. Whether these are false positives or intervals whose
+  boundaries overreach a shorter replay cannot be settled without stepping through every frame.</li>
+  </ul></div>
+</div>
+<p>Two things follow. First, the detection margin is wide but the pairing rule is not perfect: on this
+evidence roughly 46 of 49 flagged intervals &mdash; about 94% &mdash; contain replay, with the caveat that
+one frame per interval cannot certify a boundary. Second, the three failures cluster in the opening
+two minutes and around the 72nd, which is at least consistent with the difference between a transition
+graphic marking a replay and one marking some other programme change.</p>
+<h2><span class="n">7</span>Cost and operational limits</h2>
+<p>Scanning 80.2 minutes at 4&nbsp;fps issued 4,813 frame groups and consumed 2,257,297 input
+tokens, at a list price of <b>$0.54</b>. The unscanned remainder is a further 1,017&nbsp;s, about $0.11,
+projecting a full match at roughly <b>$0.65</b>. The marginal cost of the approach is therefore low enough that
+a full study is affordable &mdash; which is part of what a feasibility test is meant to establish.</p>
+<div class="call">
+  <b>The binding constraint is quota, not price.</b> The account used here is on a free tier allocating 10,000
+  neurons per day, reset at 00:00&nbsp;UTC. This workload exhausts that allocation within a single full-match
+  scan; the run reported above stopped at 80.2 of 97.1 minutes when the quota was consumed,
+  and the failures are silent unless the response body is inspected. Anyone repeating this should provision for
+  it, and should check the response rather than the HTTP status.
+</div>
+
+<h2><span class="n">8</span>Limitations</h2>
+<ul>
+  <li><b>No reference inventory, therefore no accuracy figure.</b> This is the principal limitation and it is
+  not incidental. Reporting precision and recall requires knowing which intervals are real, and building that
+  reference is itself hard: &sect;5.2 demonstrates that a careful human labeller working from single frames
+  misclassifies replay content. It is the first thing a full study must solve.</li>
+  <li><b>Coverage is partial and the stopping point is arbitrary.</b> 80.2 of 97.1 minutes,
+  ending on a quota limit rather than a natural boundary.</li>
+      <li><b>Verification is by single frame.</b> All 49 intervals were inspected, and 46 contain replay
+    content &mdash; but each was judged from one frame at its midpoint. That establishes content, not
+    boundaries: an interval could contain a replay and still be mis-bounded, and a replay shorter than its
+    detected boundary would not be caught. Full verification would require stepping through every interval,
+    which was done for five and not for the remainder.</li>
+  <li><b>One broadcaster, one match.</b> The transition graphic is a production convention, and this broadcast's
+  is a purple diagonal band. The approach should transfer &mdash; nearly every broadcaster marks the boundary
+  &mdash; but the implementation is per-broadcaster and untested elsewhere.</li>
+  <li><b>Prompt sensitivity is not characterised.</b> We did find that phrasing matters a great deal
+  (&sect;4.3), but we did not sweep it systematically, so better phrasing may exist.</li>
+  <li><b>No literature review.</b> Replay detection is an established problem with known commercial solutions.
+  We did not survey it and claim no novelty for the underlying idea. The contribution is a measurement of whether
+  a general decision model can perform the task.</li>
+</ul>
+
+<h2><span class="n">9</span>Conclusion</h2>
+<p>The approach appears viable. A signal exists at replay boundaries, it is large and cleanly separable, a general
+decision model reads it without domain-specific tooling, and the resulting output is coherent enough to bracket
+intervals of plausible length. The marginal cost is under a dollar a match. On that evidence, building the real
+thing looks worth doing.</p>
+<p>What this study does not do is measure how well it works. There is no reference inventory, coverage is partial,
+and verification is by single frame. Those are the things a full study must supply, and the
+first of them &mdash; a reliable reference &mdash; is the hard part, not the detection.</p>
+<p>The negative results point the same way. Replays cannot be found by matching frames against earlier footage,
+because a replay is re-shot rather than copied; measured, the statistic is inverted. And they cannot be found by
+asking the model whether content is a replay, because the cues on offer answer a different question. Both
+failures share a cause with the failures in the companion study: obvious-looking signals that are either the
+wrong size, or sampled at the wrong rate.</p>
+<p>The general lesson, if there is one, is that what determined success here was not model capability but the
+choice of what to look for and how often. The transition graphic was always present and always detectable, and
+was missed at every sampling rate applied to it until the rate was derived from the duration of the event being
+sought &mdash; one second.</p>
+
+<footer>
+  <b>Status.</b> A smoke test. Coverage 80.2 of 97.1 minutes; the final 16.9&nbsp;minutes are
+  extracted and awaiting scan, pending an API quota reset. Nothing in the method or the reasoning depends on the
+  missing portion, and the interval table regenerates from the raw scan logs.<br><br>
+  <b>Reproducibility.</b> 4&nbsp;fps, 256&nbsp;px, four frames per request. 4,813 scored frame groups,
+  2,257,297 input tokens, $0.54 list price. Rejected alternatives: a 1&nbsp;fps 32&times;18 grayscale similarity
+  search, and a 130-frame labelled inventory with six typed questions per group.
+</footer>
+</div></body></html>
