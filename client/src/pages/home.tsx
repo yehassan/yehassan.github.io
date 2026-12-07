@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import Navigation from "@/components/navigation";
 import HeroSection from "@/components/hero-section";
-import StatsStrip from "@/components/stats-strip";
 import CareerSection from "@/components/career-section";
 import PortfolioSection from "@/components/portfolio-section";
 import AboutSection from "@/components/about-section";
@@ -35,7 +34,6 @@ export default function Home() {
     <div className="min-h-screen">
       <Navigation />
       <HeroSection />
-      <StatsStrip />
       <CareerSection />
       <PortfolioSection />
       <AboutSection />

@@ -14,10 +14,6 @@ export default function HeroSection() {
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 items-center">
           <div className="fade-in">
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-primary mb-6">
-              Cairo, Egypt · open to Dubai, Abu Dhabi, Riyadh
-            </p>
-
             <h1
               className="font-bold text-ink leading-[0.95] tracking-[-0.03em] mb-4"
               style={{ fontSize: 'clamp(3.25rem, 10vw, 7.5rem)' }}

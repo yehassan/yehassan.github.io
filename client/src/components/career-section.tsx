@@ -2,15 +2,32 @@ import hudlprint from "@assets/images/hudlprint.png";
 import wuzzuflogo from "@assets/images/wuzzuflogo.png";
 import controlcastlogo1 from "@assets/images/controlcastlogo1.png";
 
-const experiences = [
+type Metric = { value: string; label: string };
+
+const experiences: {
+  headline: string;
+  title: string;
+  company: string;
+  period: string;
+  description: string;
+  skills: string[];
+  image: string;
+  metrics: Metric[];
+}[] = [
   {
     headline: "Owning the platforms behind the data",
     title: "Senior Product Manager",
     company: "Hudl (from Hudl StatsBomb)",
     period: "2020 – Present",
-    description: "Own the roadmap for two data platforms whose output feeds the customer-facing products and APIs behind $11M ARR. Led the 2025 migration of all post-match soccer collection — 300+ competitions, every collector and QA analyst retrained, delivery and quality unchanged — then consolidated duplicate collection across two product lines. The two together remove roughly $700K a year in cost. Before that, created the American football product from zero: the data specification, the rule engine that governs legal collection sequences, and the validation engine behind it.",
+    description: "Own the roadmap for the two data platforms whose output feeds the customer-facing products and APIs. Led the 2025 migration of all post-match soccer collection — every collector and QA analyst retrained, delivery and quality unchanged — then consolidated duplicate collection across two product lines. Before that, created the American football product from zero: the data specification, the rule engine that governs legal collection sequences, and the validation engine behind it.",
     skills: ["Platform Strategy", "Data Quality", "Migrations", "AI/ML Integration"],
-    image: hudlprint
+    image: hudlprint,
+    metrics: [
+      { value: "$11M", label: "ARR in products these platforms feed" },
+      { value: "$700K", label: "a year removed in collection cost" },
+      { value: "300+", label: "competitions migrated, no customer-visible change" },
+      { value: "60→95%", label: "data accuracy on the American football product" },
+    ]
   },
   {
     headline: "Shipping a learning marketplace for MENA",
@@ -19,16 +36,22 @@ const experiences = [
     period: "2019 – 2020",
     description: "Assessed eight possible new business lines against company capability, market and feasibility, with financial models for each and input from every department head — then led the chosen one, a courses platform, from zero to soft launch.",
     skills: ["Market Research", "Business Cases", "0-to-1", "Cross-functional Leadership"],
-    image: wuzzuflogo
+    image: wuzzuflogo,
+    metrics: []
   },
   {
     headline: "The founder scar — 0 to 1, bootstrapped",
     title: "Co-founder & Head of Product",
     company: "Controlcast",
     period: "2017 – 2022",
-    description: "Co-founded a self-service digital out-of-home platform where any advertiser could book screens themselves: 200 buses on Amman's municipal routes, Carrefour stores and Careem cars. Reached 2,000+ customers and $250K in annual transaction value with a team of eight, counting Pepsi, Arab Bank and Royal Jordanian as clients. Designed every screen in the product; there was no designer. Raised a $200K SAFE. Company ceased operations in 2022.",
+    description: "Co-founded a self-service digital out-of-home platform where any advertiser could book screens themselves: 200 buses on Amman's municipal routes, Carrefour stores and Careem cars, with Pepsi, Arab Bank and Royal Jordanian as clients. Designed every screen in the product; there was no designer. Raised a $200K SAFE. Company ceased operations in 2022.",
     skills: ["0-to-1", "Product Design", "Commercial", "Entrepreneurial Leadership"],
-    image: controlcastlogo1
+    image: controlcastlogo1,
+    metrics: [
+      { value: "2,000+", label: "advertisers served" },
+      { value: "$250K", label: "annual transaction value" },
+      { value: "100+", label: "screens on the network" },
+    ]
   }
 ];
 
@@ -70,6 +93,17 @@ export default function CareerSection() {
               <p className="text-ink/75 leading-relaxed mb-5 max-w-3xl">
                 {experience.description}
               </p>
+
+              {experience.metrics.length > 0 && (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-4 mb-6 border-t border-mint pt-5">
+                  {experience.metrics.map((metric) => (
+                    <div key={metric.label}>
+                      <div className="text-2xl font-bold text-primary leading-none">{metric.value}</div>
+                      <div className="text-xs text-muted-foreground mt-1.5 leading-snug">{metric.label}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div className="flex flex-wrap gap-2">
                 {experience.skills.map((skill) => (
