@@ -29,7 +29,7 @@ const projects: Project[] = [
   },
   {
     title: "American Football Event Data Generation Platform",
-    description: "Created the product from zero: the data specification, the rule engine and the validation engine behind it. Took data accuracy from 60% to 95%, then split delivery into two stages so the bulk lands the morning after a game.",
+    description: "Built the data-collection platform behind Hudl's American football product from zero — the data specification, the rule engine and the validation engine collectors use. Took data accuracy from 60% to 95%, then split delivery into two stages so the bulk lands the morning after a game.",
     tags: ["Data Product", "AI/ML"],
     metricValue: "$2M",
     metricUnit: "ARR",
