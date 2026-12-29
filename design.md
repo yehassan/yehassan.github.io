@@ -75,7 +75,7 @@ Move from bright-blue/amber to a deep-teal/aqua system with a warm coral accent 
 - **Caveat annotation** near the name, rotated −2°: `"product manager, recovering founder"`
 - **Tagline (decided):** "Product leader who turns messy sports data into platforms that print ARR — without pretending the users don't matter."
 - **Three anchor pills** (outline style): `Where I ship` → `#career` · `What I've built` → `#portfolio` · `How I got here` → `#about`
-- Keep hero photo `heroyahia.jpg` — restyle from blue-gradient circle to a rounded-3xl framed card slightly rotated (2°) with sticker border, overlapping the mesh gradient. Caveat arrow note optional: `"that's me"`.
+- Keep hero photo `yahia-hassan-avatar-2027.jpg` — restyle from blue-gradient circle to a rounded-3xl framed card slightly rotated (2°) with sticker border, overlapping the mesh gradient. Caveat arrow note optional: `"that's me"`.
 - Scroll cue: keep chevron, recolor `--primary`.
 
 ### 3.3 Stats strip (NEW — sits right under hero)

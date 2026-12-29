@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import heroImage from "@assets/images/heroyahia.jpg";
+import heroImage from "@assets/images/yahia-hassan-avatar-2027.jpg";
 
 export default function HeroSection() {
   const scrollToSection = (sectionId: string) => {
